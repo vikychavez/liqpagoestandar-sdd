@@ -1,0 +1,7 @@
+# Claude Code: estado local/runtime, no compartir entre checkouts
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Sistema
+.DS_Store
+Thumbs.db
