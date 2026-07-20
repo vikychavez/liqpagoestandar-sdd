@@ -344,31 +344,31 @@ con esta tabla vacía (ver spec.md, Historia 7).
 
 ### Tests for User Story 7 (MANDATORY — Test-First) ⚠️
 
-- [ ] T058 [P] [US7] Integration test: alta de provincia nueva la agrega a la tabla en
+- [X] T058 [P] [US7] Integration test: alta de provincia nueva la agrega a la tabla en
   `backend/tests/LiqPagoEstandar.Api.Tests/ZonasDesfavorablesControllerTests.cs`
-- [ ] T059 [P] [US7] Integration test: alta sin nombre o de provincia ya activa responde
+- [X] T059 [P] [US7] Integration test: alta sin nombre o de provincia ya activa responde
   400 en `backend/tests/LiqPagoEstandar.Api.Tests/ZonasDesfavorablesControllerTests.cs`
-- [ ] T060 [P] [US7] Integration test: baja lógica deja de aplicar el ítem zona
+- [X] T060 [P] [US7] Integration test: baja lógica deja de aplicar el ítem zona
   desfavorable en cálculos posteriores en `backend/tests/LiqPagoEstandar.Api.Tests/
   ZonasDesfavorablesControllerTests.cs`
-- [ ] T060a [P] [US7] Integration test: editar el nombre de una provincia existente
+- [X] T060a [P] [US7] Integration test: editar el nombre de una provincia existente
   actualiza el registro (AC-22) en `backend/tests/LiqPagoEstandar.Api.Tests/
   ZonasDesfavorablesControllerTests.cs`
 
 ### Implementation for User Story 7
 
-- [ ] T061 [US7] Crear entidad `ZonaDesfavorable` y su configuración EF Core +
+- [X] T061 [US7] Crear entidad `ZonaDesfavorable` y su configuración EF Core +
   migración en `backend/src/LiqPagoEstandar.Domain/Entities/ZonaDesfavorable.cs`
   (depende de T006)
-- [ ] T062 [US7] Implementar `ZonaDesfavorableService` (alta/edición/baja, validación
+- [X] T062 [US7] Implementar `ZonaDesfavorableService` (alta/edición/baja, validación
   FR-020) en `backend/src/LiqPagoEstandar.Application/ZonasDesfavorables/
   ZonaDesfavorableService.cs` (depende de T061)
-- [ ] T063 [US7] Implementar `ZonasDesfavorablesController` (GET/POST/PUT/DELETE
+- [X] T063 [US7] Implementar `ZonasDesfavorablesController` (GET/POST/PUT/DELETE
   `/api/zonas-desfavorables`) en `backend/src/LiqPagoEstandar.Api/Controllers/
   ZonasDesfavorablesController.cs` (depende de T062)
-- [ ] T063a [P] [US7] Component test: formulario de Zona Desfavorable en
+- [X] T063a [P] [US7] Component test: formulario de Zona Desfavorable en
   `frontend/src/app/zonas-desfavorables/zonas-desfavorables.component.spec.ts`
-- [ ] T064 [P] [US7] Implementar listado y formulario de alta/edición de Zona
+- [X] T064 [P] [US7] Implementar listado y formulario de alta/edición de Zona
   Desfavorable en `frontend/src/app/zonas-desfavorables/`
 
 **Checkpoint**: Historia 7 funcional de forma independiente

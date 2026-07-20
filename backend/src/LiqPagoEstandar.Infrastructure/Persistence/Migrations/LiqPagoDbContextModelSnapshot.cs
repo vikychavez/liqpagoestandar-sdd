@@ -217,6 +217,25 @@ namespace LiqPagoEstandar.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Usuarios", (string)null);
                 });
+
+            modelBuilder.Entity("LiqPagoEstandar.Domain.Entities.ZonaDesfavorable", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Provincia")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ZonasDesfavorables", (string)null);
+                });
 #pragma warning restore 612, 618
         }
     }

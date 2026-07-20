@@ -1,0 +1,32 @@
+<h1>Zona Desfavorable</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label for="provincia">Provincia</label>
+  <input id="provincia" type="text" formControlName="provincia" />
+
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+
+  @if (errorMessage) {
+    <p role="alert">{{ errorMessage }}</p>
+  }
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Provincia</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (zona of zonas; track zona.id) {
+      <tr>
+        <td>{{ zona.provincia }}</td>
+        <td>
+          <button type="button" (click)="editar(zona)">Editar</button>
+          <button type="button" (click)="darDeBaja(zona.id)">Dar de baja</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
