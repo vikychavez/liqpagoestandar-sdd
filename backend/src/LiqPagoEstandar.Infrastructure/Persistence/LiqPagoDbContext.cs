@@ -1,0 +1,21 @@
+using Microsoft.EntityFrameworkCore;
+
+namespace LiqPagoEstandar.Infrastructure.Persistence;
+
+public class LiqPagoDbContext : DbContext
+{
+    public LiqPagoDbContext(DbContextOptions<LiqPagoDbContext> options)
+        : base(options)
+    {
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // Cada historia de usuario registra sus propias entidades y configuraciones
+        // de EF Core aca a medida que se implementan (T016, T029, T038, T047, T054,
+        // T061, T067, T081), en lugar de precrearlas todas en la fase Foundational.
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(LiqPagoDbContext).Assembly);
+    }
+}

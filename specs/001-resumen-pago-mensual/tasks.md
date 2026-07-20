@@ -70,17 +70,17 @@ orden de dependencia de datos real. Esto queda documentado en cada fase.
 
 **⚠️ CRITICAL**: Ninguna historia de usuario puede empezar hasta completar esta fase
 
-- [ ] T006 Crear el `DbContext` de EF Core (sin entidades todavía) y la configuración de
+- [X] T006 Crear el `DbContext` de EF Core (sin entidades todavía) y la configuración de
   conexión a SQL Server 2022 en `backend/src/LiqPagoEstandar.Infrastructure/
   LiqPagoDbContext.cs`
-- [ ] T007 [P] Implementar middleware de manejo de errores estandarizado (400/401/404/
+- [X] T007 [P] Implementar middleware de manejo de errores estandarizado (400/401/404/
   423 según `contracts/api-contracts.md`) en `backend/src/LiqPagoEstandar.Api/
   Middleware/ErrorHandlingMiddleware.cs`
-- [ ] T008 [P] Configurar logging estructurado en
+- [X] T008 [P] Configurar logging estructurado en
   `backend/src/LiqPagoEstandar.Api/Program.cs`
-- [ ] T009 [P] Configurar interceptor HTTP Angular para adjuntar el Bearer token a cada
+- [X] T009 [P] Configurar interceptor HTTP Angular para adjuntar el Bearer token a cada
   request en `frontend/src/app/core/auth.interceptor.ts`
-- [ ] T010 [P] Configurar el ruteo base de Angular con placeholder de guard de sesión en
+- [X] T010 [P] Configurar el ruteo base de Angular con placeholder de guard de sesión en
   `frontend/src/app/app.routes.ts`
 
 **Checkpoint**: Infraestructura lista — las historias de usuario pueden empezar
