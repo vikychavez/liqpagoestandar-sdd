@@ -436,63 +436,63 @@ sembrados en T067).
 
 > Usar el caso numérico ya validado en spec.md / quickstart.md
 
-- [ ] T071 [P] [US1] Unit test: sueldo básico normal = 36 h × 10.000 = 360.000 en
+- [X] T071 [P] [US1] Unit test: sueldo básico normal = 36 h × 10.000 = 360.000 en
   `backend/tests/LiqPagoEstandar.Domain.Tests/CalculoSueldoBasicoTests.cs`
-- [ ] T071a [P] [US1] Unit test: total horas normales trabajadas = horas normales
+- [X] T071a [P] [US1] Unit test: total horas normales trabajadas = horas normales
   trabajadas × valor hora (36×10.000=360.000, AC-29) en `backend/tests/
   LiqPagoEstandar.Domain.Tests/CalculoTotalHorasNormalesTests.cs`
-- [ ] T072 [P] [US1] Unit test: antigüedad en años completos entre fecha de ingreso y
+- [X] T072 [P] [US1] Unit test: antigüedad en años completos entre fecha de ingreso y
   fecha actual en `backend/tests/LiqPagoEstandar.Domain.Tests/
   CalculoAntiguedadTests.cs`
-- [ ] T073 [P] [US1] Unit test: ítem antigüedad = (360.000/100) × 4 = 14.400 en
+- [X] T073 [P] [US1] Unit test: ítem antigüedad = (360.000/100) × 4 = 14.400 en
   `backend/tests/LiqPagoEstandar.Domain.Tests/CalculoAntiguedadItemTests.cs`
-- [ ] T074 [P] [US1] Unit test: ítem zona desfavorable = (360.000+14.400) × 0,31 =
+- [X] T074 [P] [US1] Unit test: ítem zona desfavorable = (360.000+14.400) × 0,31 =
   116.064 en `backend/tests/LiqPagoEstandar.Domain.Tests/
   CalculoZonaDesfavorableTests.cs`
-- [ ] T075 [P] [US1] Unit test: ítem horas extra = 10.000 × 1,50 × 8 = 120.000 en
+- [X] T075 [P] [US1] Unit test: ítem horas extra = 10.000 × 1,50 × 8 = 120.000 en
   `backend/tests/LiqPagoEstandar.Domain.Tests/CalculoHorasExtraTests.cs`
-- [ ] T076 [P] [US1] Unit test: ítem feriados = 10.000 × 2 × 3 = 60.000 en
+- [X] T076 [P] [US1] Unit test: ítem feriados = 10.000 × 2 × 3 = 60.000 en
   `backend/tests/LiqPagoEstandar.Domain.Tests/CalculoFeriadosTests.cs`
-- [ ] T077 [P] [US1] Unit test: total a pagar = suma de los 5 ítems = 670.464 en
+- [X] T077 [P] [US1] Unit test: total a pagar = suma de los 5 ítems = 670.464 en
   `backend/tests/LiqPagoEstandar.Domain.Tests/CalculoTotalAPagarTests.cs`
-- [ ] T078 [P] [US1] Integration test: generar el resumen excluye al Personal inactivo
+- [X] T078 [P] [US1] Integration test: generar el resumen excluye al Personal inactivo
   en `backend/tests/LiqPagoEstandar.Api.Tests/ResumenesControllerTests.cs`
-- [ ] T079 [P] [US1] Integration test: regenerar el resumen de un período reemplaza el
+- [X] T079 [P] [US1] Integration test: regenerar el resumen de un período reemplaza el
   anterior de ese mismo período en `backend/tests/LiqPagoEstandar.Api.Tests/
   ResumenesControllerTests.cs`
-- [ ] T079a [P] [US1] Integration test: un resumen generado después de modificar un
+- [X] T079a [P] [US1] Integration test: un resumen generado después de modificar un
   parámetro regulatorio usa el nuevo valor; uno generado antes de la modificación no
   se recalcula retroactivamente (SC-007) en `backend/tests/LiqPagoEstandar.Api.Tests/
   ResumenesControllerTests.cs`
-- [ ] T080 [P] [US1] Integration test: el PDF de un Personal incluye nombre/DNI/
+- [X] T080 [P] [US1] Integration test: el PDF de un Personal incluye nombre/DNI/
   categoría/valor hora en el encabezado, el detalle de cada ítem + total, y el archivo
   se nombra incluyendo personal, mes y año (FR-033) en `backend/tests/
   LiqPagoEstandar.Api.Tests/ResumenesControllerTests.cs`
-- [ ] T080a [P] [US1] Integration test: GET del resumen ya generado y aún no enviado lo
+- [X] T080a [P] [US1] Integration test: GET del resumen ya generado y aún no enviado lo
   devuelve sin necesidad de regenerarlo (FR-036/AC-41) en `backend/tests/
   LiqPagoEstandar.Api.Tests/ResumenesControllerTests.cs`
 
 ### Implementation for User Story 1
 
-- [ ] T081 [US1] Crear entidad `ResumenDePago` y su configuración EF Core + migración
+- [X] T081 [US1] Crear entidad `ResumenDePago` y su configuración EF Core + migración
   en `backend/src/LiqPagoEstandar.Domain/Entities/ResumenDePago.cs` (depende de T006)
-- [ ] T082 [US1] Implementar `CalculadoraLiquidacion` (fórmulas RF-022 a RF-029) en
+- [X] T082 [US1] Implementar `CalculadoraLiquidacion` (fórmulas RF-022 a RF-029) en
   `backend/src/LiqPagoEstandar.Domain/Services/CalculadoraLiquidacion.cs` (depende de
   T071, T071a, T072-T077)
-- [ ] T083 [US1] Implementar `ResumenService` (orquesta la generación para todo el
+- [X] T083 [US1] Implementar `ResumenService` (orquesta la generación para todo el
   Personal activo del período, usando el ParametroRegulatorio vigente) en
   `backend/src/LiqPagoEstandar.Application/Resumenes/ResumenService.cs` (depende de
   T082, T054, T067)
-- [ ] T084 [US1] Implementar generador de PDF (encabezado + detalle de ítems + total,
+- [X] T084 [US1] Implementar generador de PDF (encabezado + detalle de ítems + total,
   nombre de archivo con personal+mes+año — FR-031 a FR-033) en
   `backend/src/LiqPagoEstandar.Infrastructure/Pdf/ResumenPdfGenerator.cs` (depende de
   T081)
-- [ ] T085 [US1] Implementar `ResumenesController` (`POST .../generar`, `GET
+- [X] T085 [US1] Implementar `ResumenesController` (`POST .../generar`, `GET
   .../{anio}/{mes}`, `GET .../{personalId}/pdf`) en `backend/src/LiqPagoEstandar.Api/
   Controllers/ResumenesController.cs` (depende de T083, T084)
-- [ ] T085a [P] [US1] Component test: pantalla de selección de período y visualización
+- [X] T085a [P] [US1] Component test: pantalla de selección de período y visualización
   del resumen en `frontend/src/app/resumenes/resumenes.component.spec.ts`
-- [ ] T086 [P] [US1] Implementar pantalla de selección de período; al seleccionar
+- [X] T086 [P] [US1] Implementar pantalla de selección de período; al seleccionar
   mes/año, componer una llamada `GET .../novedades/{anio}/{mes}` por cada Personal
   activo para poblar la grilla de novedades (sin nuevo endpoint de listado bulk), y
   visualización del resumen generado en `frontend/src/app/resumenes/`

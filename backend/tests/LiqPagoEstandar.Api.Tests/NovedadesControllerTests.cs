@@ -22,7 +22,8 @@ public class NovedadesControllerTests : IClassFixture<AuthenticatedWebApplicatio
     private record CategoriaResponse(Guid Id);
     private record PersonalRequest(
         string Dni, Guid ClienteId, DateOnly FechaIngreso, string Apellido, string Nombre,
-        string Direccion, string Telefono, Guid CategoriaId, TipoRetiro TipoRetiro, string Provincia);
+        string Direccion, string Telefono, Guid CategoriaId, TipoRetiro TipoRetiro, string Provincia,
+        decimal HorasMensuales);
     private record PersonalResponse(Guid Id);
 
     private record NovedadRequest(decimal? HorasNormales, decimal? HorasFeriados, decimal? HorasExtra);
@@ -40,7 +41,7 @@ public class NovedadesControllerTests : IClassFixture<AuthenticatedWebApplicatio
 
         var personal = await client.PostAsJsonAsync(
             "/api/personal",
-            new PersonalRequest(dniPersonal, clienteId, new DateOnly(2022, 3, 1), "Gómez", "Ana", "Calle 123", "1122334455", categoriaId, TipoRetiro.Con, "Buenos Aires"));
+            new PersonalRequest(dniPersonal, clienteId, new DateOnly(2022, 3, 1), "Gómez", "Ana", "Calle 123", "1122334455", categoriaId, TipoRetiro.Con, "Buenos Aires", 36m));
         return (await personal.Content.ReadFromJsonAsync<PersonalResponse>())!.Id;
     }
 

@@ -204,6 +204,9 @@ namespace LiqPagoEstandar.Infrastructure.Persistence.Migrations
                     b.Property<DateOnly>("FechaIngreso")
                         .HasColumnType("date");
 
+                    b.Property<decimal>("HorasMensuales")
+                        .HasColumnType("decimal(6,2)");
+
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -225,6 +228,53 @@ namespace LiqPagoEstandar.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Personal", (string)null);
+                });
+
+            modelBuilder.Entity("LiqPagoEstandar.Domain.Entities.ResumenDePago", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Anio")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Antiguedad")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("EstadoEnvio")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Feriados")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("HorasExtraItem")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Mes")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PersonalId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("SueldoBasicoNormal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalAPagar")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalHorasNormales")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("ZonaDesfavorable")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonalId", "Anio", "Mes")
+                        .IsUnique();
+
+                    b.ToTable("ResumenesDePago", (string)null);
                 });
 
             modelBuilder.Entity("LiqPagoEstandar.Domain.Entities.Usuario", b =>

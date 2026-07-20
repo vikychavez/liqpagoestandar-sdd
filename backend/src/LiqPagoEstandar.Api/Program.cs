@@ -3,6 +3,11 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
+// QuestPDF Community License: gratuita para individuos/organizaciones con ingresos
+// anuales menores a USD 1M (https://www.questpdf.com/license/) — revisar si el
+// estudio contable supera ese umbral antes de producción.
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
 // Carga backend/.env (no versionado) en variables de entorno del proceso para
 // desarrollo local. En producción los secretos se inyectan como variables de
 // entorno reales del sistema/contenedor; nunca se hardcodean (Principio IV).
@@ -56,6 +61,12 @@ builder.Services.AddScoped<LiqPagoEstandar.Application.ZonasDesfavorables.ZonaDe
 builder.Services.AddScoped<LiqPagoEstandar.Application.Parametros.IParametroRegulatorioRepository,
     LiqPagoEstandar.Infrastructure.Persistence.Repositories.ParametroRegulatorioRepository>();
 builder.Services.AddScoped<LiqPagoEstandar.Application.Parametros.ParametroRegulatorioService>();
+
+builder.Services.AddScoped<LiqPagoEstandar.Application.Resumenes.IResumenRepository,
+    LiqPagoEstandar.Infrastructure.Persistence.Repositories.ResumenRepository>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Resumenes.IResumenPdfGenerator,
+    LiqPagoEstandar.Infrastructure.Pdf.ResumenPdfGenerator>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Resumenes.ResumenService>();
 
 var jwtSigningKey = builder.Configuration["Jwt:SigningKey"]
     ?? throw new InvalidOperationException("Falta configurar Jwt:SigningKey");

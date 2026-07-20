@@ -34,6 +34,14 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
             }
 
             services.AddDbContext<LiqPagoDbContext>(options => options.UseInMemoryDatabase(DbName));
+
+            // El proveedor InMemory no aplica el seed de HasData (ej. el
+            // ParametroRegulatorio default, T067) salvo que se llame
+            // EnsureCreated() explícitamente — a diferencia de una migración real
+            // contra SQL Server, que sí lo aplica sola.
+            using var provisionalProvider = services.BuildServiceProvider();
+            using var scope = provisionalProvider.CreateScope();
+            scope.ServiceProvider.GetRequiredService<LiqPagoDbContext>().Database.EnsureCreated();
         });
     }
 

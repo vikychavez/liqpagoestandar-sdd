@@ -22,4 +22,8 @@ export class NovedadesService {
   guardar(personalId: string, anio: number, mes: number, request: NovedadRequest): Observable<NovedadResponse> {
     return this.http.put<NovedadResponse>(`/api/personal/${personalId}/novedades/${anio}/${mes}`, request);
   }
+
+  get(personalId: string, anio: number, mes: number): Observable<NovedadResponse> {
+    return this.http.get<NovedadResponse>(`/api/personal/${personalId}/novedades/${anio}/${mes}`);
+  }
 }

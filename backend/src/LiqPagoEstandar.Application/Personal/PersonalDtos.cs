@@ -12,7 +12,8 @@ public record PersonalRequest(
     string? Telefono,
     Guid? CategoriaId,
     TipoRetiro? TipoRetiro,
-    string? Provincia);
+    string? Provincia,
+    decimal? HorasMensuales);
 
 public record PersonalResponse(
     Guid Id,
@@ -26,4 +27,5 @@ public record PersonalResponse(
     Guid CategoriaId,
     TipoRetiro TipoRetiro,
     string Provincia,
+    decimal HorasMensuales,
     bool Activo);

@@ -4,6 +4,8 @@ public interface IPersonalRepository
 {
     Task<List<Domain.Entities.Personal>> GetActivosPorClienteAsync(Guid clienteId);
 
+    Task<List<Domain.Entities.Personal>> GetTodosActivosAsync();
+
     Task<Domain.Entities.Personal?> FindByIdAsync(Guid id);
 
     Task<bool> ExisteDniEntreActivosAsync(string dni);

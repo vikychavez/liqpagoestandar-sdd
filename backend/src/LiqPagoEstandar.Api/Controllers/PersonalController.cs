@@ -57,5 +57,6 @@ public class PersonalController : ControllerBase
         personal.CategoriaId,
         personal.TipoRetiro,
         personal.Provincia,
+        personal.HorasMensuales,
         personal.Activo);
 }

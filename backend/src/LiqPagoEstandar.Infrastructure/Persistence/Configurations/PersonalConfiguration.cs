@@ -17,5 +17,6 @@ public class PersonalConfiguration : IEntityTypeConfiguration<Personal>
         builder.Property(p => p.Direccion).IsRequired().HasMaxLength(300);
         builder.Property(p => p.Telefono).IsRequired().HasMaxLength(50);
         builder.Property(p => p.Provincia).IsRequired().HasMaxLength(100);
+        builder.Property(p => p.HorasMensuales).HasColumnType("decimal(6,2)");
     }
 }

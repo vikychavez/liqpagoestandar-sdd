@@ -35,6 +35,9 @@
   <label for="provincia">Provincia</label>
   <input id="provincia" type="text" formControlName="provincia" />
 
+  <label for="horasMensuales">Horas mensuales pactadas</label>
+  <input id="horasMensuales" type="number" formControlName="horasMensuales" />
+
   <button type="submit" [disabled]="form.invalid">Guardar</button>
 
   @if (errorMessage) {

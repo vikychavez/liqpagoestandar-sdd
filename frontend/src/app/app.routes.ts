@@ -7,6 +7,7 @@ import { ClientesComponent } from './clientes/clientes.component';
 import { NovedadesComponent } from './novedades/novedades.component';
 import { ParametrosComponent } from './parametros/parametros.component';
 import { PersonalComponent } from './personal/personal.component';
+import { ResumenesComponent } from './resumenes/resumenes.component';
 import { ZonasDesfavorablesComponent } from './zonas-desfavorables/zonas-desfavorables.component';
 
 export const routes: Routes = [
@@ -15,6 +16,7 @@ export const routes: Routes = [
     path: '',
     canActivate: [sessionGuard],
     children: [
+      { path: 'resumenes', component: ResumenesComponent },
       { path: 'clientes', component: ClientesComponent },
       { path: 'categorias', component: CategoriasComponent },
       { path: 'clientes/:clienteId/personal', component: PersonalComponent },
@@ -22,11 +24,9 @@ export const routes: Routes = [
       { path: 'zonas-desfavorables', component: ZonasDesfavorablesComponent },
       { path: 'parametros', component: ParametrosComponent },
       // Cada historia de usuario agrega su ruta hija acá al implementar su pantalla
-      // (T086/T093 resumenes). Todas heredan la protección del guard de sesión del
-      // path padre.
-      // Redirect temporal a la primera pantalla disponible; debería apuntar a
-      // "resumenes" (Historia 1, el objetivo central del PRD) una vez implementada.
-      { path: '', redirectTo: 'clientes', pathMatch: 'full' }
+      // (T093 acción de envío se agrega a esta misma pantalla de resumenes). Todas
+      // heredan la protección del guard de sesión del path padre.
+      { path: '', redirectTo: 'resumenes', pathMatch: 'full' }
     ]
   }
 ];

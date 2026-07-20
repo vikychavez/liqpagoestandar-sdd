@@ -33,7 +33,8 @@ export class PersonalComponent implements OnInit {
     telefono: ['', Validators.required],
     categoriaId: ['', Validators.required],
     tipoRetiro: ['Con' as TipoRetiro, Validators.required],
-    provincia: ['', Validators.required]
+    provincia: ['', Validators.required],
+    horasMensuales: [0, Validators.required]
   });
 
   ngOnInit(): void {

@@ -15,6 +15,7 @@ export interface PersonalRequest {
   categoriaId: string;
   tipoRetiro: TipoRetiro;
   provincia: string;
+  horasMensuales: number;
 }
 
 export interface PersonalResponse extends PersonalRequest {

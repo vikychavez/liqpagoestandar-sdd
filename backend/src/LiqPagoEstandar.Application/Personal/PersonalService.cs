@@ -38,7 +38,8 @@ public class PersonalService
             request.Telefono!,
             request.CategoriaId!.Value,
             request.TipoRetiro!.Value,
-            request.Provincia!);
+            request.Provincia!,
+            request.HorasMensuales!.Value);
 
         _repository.Add(personal);
         await _repository.SaveChangesAsync();
@@ -60,7 +61,8 @@ public class PersonalService
             request.Telefono!,
             request.CategoriaId!.Value,
             request.TipoRetiro!.Value,
-            request.Provincia!);
+            request.Provincia!,
+            request.HorasMensuales!.Value);
 
         await _repository.SaveChangesAsync();
         return personal;
@@ -125,6 +127,11 @@ public class PersonalService
         if (string.IsNullOrWhiteSpace(request.Provincia))
         {
             throw new ValidationException("La provincia es obligatoria", nameof(request.Provincia));
+        }
+
+        if (request.HorasMensuales is null)
+        {
+            throw new ValidationException("Las horas mensuales son obligatorias", nameof(request.HorasMensuales));
         }
     }
 }

@@ -60,7 +60,8 @@ describe('PersonalComponent', () => {
       telefono: '1122334455',
       categoriaId: 'cat-1',
       tipoRetiro: 'Con',
-      provincia: 'Buenos Aires'
+      provincia: 'Buenos Aires',
+      horasMensuales: 36
     });
 
     component.submit();

@@ -17,6 +17,11 @@ public class PersonalRepository : IPersonalRepository
         return _dbContext.Personal.Where(p => p.ClienteId == clienteId && p.Activo).ToListAsync();
     }
 
+    public Task<List<Domain.Entities.Personal>> GetTodosActivosAsync()
+    {
+        return _dbContext.Personal.Where(p => p.Activo).ToListAsync();
+    }
+
     public Task<Domain.Entities.Personal?> FindByIdAsync(Guid id)
     {
         return _dbContext.Personal.SingleOrDefaultAsync(p => p.Id == id);

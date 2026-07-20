@@ -31,7 +31,8 @@ public class PersonalControllerTests : IClassFixture<AuthenticatedWebApplication
         string? Telefono,
         Guid? CategoriaId,
         TipoRetiro? TipoRetiro,
-        string? Provincia);
+        string? Provincia,
+        decimal? HorasMensuales);
 
     private record PersonalResponse(Guid Id, string Dni, Guid ClienteId, Guid CategoriaId, bool Activo, DateOnly FechaIngreso);
 
@@ -51,7 +52,7 @@ public class PersonalControllerTests : IClassFixture<AuthenticatedWebApplication
     }
 
     private static PersonalRequest PersonalValido(Guid clienteId, Guid categoriaId, string dni = "35111222") =>
-        new(dni, clienteId, new DateOnly(2022, 3, 1), "Gómez", "Ana", "Calle 123", "1122334455", categoriaId, Domain.Enums.TipoRetiro.Con, "Buenos Aires");
+        new(dni, clienteId, new DateOnly(2022, 3, 1), "Gómez", "Ana", "Calle 123", "1122334455", categoriaId, Domain.Enums.TipoRetiro.Con, "Buenos Aires", 36m);
 
     [Fact]
     public async Task Alta_de_personal_valido_lo_asocia_a_su_cliente_y_categoria()

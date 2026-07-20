@@ -1,0 +1,68 @@
+<h1>Resumen de pago mensual</h1>
+
+<label for="anio">Año</label>
+<input id="anio" type="number" [(ngModel)]="anio" />
+
+<label for="mes">Mes</label>
+<input id="mes" type="number" min="1" max="12" [(ngModel)]="mes" />
+
+<button type="button" (click)="cargarPeriodo()">Cargar período</button>
+<button type="button" (click)="generar()">Generar resumen</button>
+
+@if (errorMessage) {
+  <p role="alert">{{ errorMessage }}</p>
+}
+
+<h2>Personal y novedades del período</h2>
+<table>
+  <thead>
+    <tr>
+      <th>DNI</th>
+      <th>Nombre</th>
+      <th>Horas normales</th>
+      <th>Horas feriados</th>
+      <th>Horas extra</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (p of personalDelPeriodo; track p.id) {
+      <tr>
+        <td>{{ p.dni }}</td>
+        <td>{{ p.nombre }} {{ p.apellido }}</td>
+        <td>{{ p.novedades?.horasNormales ?? 0 }}</td>
+        <td>{{ p.novedades?.horasFeriados ?? 0 }}</td>
+        <td>{{ p.novedades?.horasExtra ?? 0 }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h2>Resumen generado</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Personal</th>
+      <th>Total horas normales</th>
+      <th>Horas extra</th>
+      <th>Antigüedad</th>
+      <th>Feriados</th>
+      <th>Zona desfavorable</th>
+      <th>Total a pagar</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (r of resumenes; track r.personalId) {
+      <tr>
+        <td>{{ nombrePersonal(r.personalId) }}</td>
+        <td>{{ r.totalHorasNormales }}</td>
+        <td>{{ r.horasExtraItem }}</td>
+        <td>{{ r.antiguedad }}</td>
+        <td>{{ r.feriados }}</td>
+        <td>{{ r.zonaDesfavorable }}</td>
+        <td>{{ r.totalAPagar }}</td>
+        <td><a [href]="pdfUrl(r.personalId)" target="_blank">PDF</a></td>
+      </tr>
+    }
+  </tbody>
+</table>
