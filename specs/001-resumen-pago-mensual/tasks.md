@@ -551,13 +551,13 @@ reportados, y un fallo puntual de envío no aborta el resto del lote (FR-035a).
 **Purpose**: Validación integral y endurecimiento previo a considerar la feature
 completa
 
-- [ ] T094 [P] Ejecutar los 5 escenarios de `quickstart.md` end-to-end sobre el sistema
+- [X] T094 [P] Ejecutar los 5 escenarios de `quickstart.md` end-to-end sobre el sistema
   completo
-- [ ] T095 [P] Revisión de seguridad contra el Principio IV (ningún secreto
+- [X] T095 [P] Revisión de seguridad contra el Principio IV (ningún secreto
   hardcodeado) en `backend/`
-- [ ] T096 [P] Validar RNF-01 (generación del resumen <120 s p95) con datos a la escala
+- [X] T096 [P] Validar RNF-01 (generación del resumen <120 s p95) con datos a la escala
   asumida en `research.md` §8
-- [ ] T097 [P] Actualizar documentación de la feature en
+- [X] T097 [P] Actualizar documentación de la feature en
   `specs/001-resumen-pago-mensual/` según el resultado de la implementación
 
 ---
