@@ -160,39 +160,39 @@ listado de activos, datos conservados.
 
 ### Tests for User Story 3 (MANDATORY — Test-First) ⚠️
 
-- [ ] T024 [P] [US3] Unit test del cálculo de CUIT a partir de DNI+sexo (casos
+- [X] T024 [P] [US3] Unit test del cálculo de CUIT a partir de DNI+sexo (casos
   masculino/femenino) en `backend/tests/LiqPagoEstandar.Domain.Tests/
   CuitCalculatorTests.cs`
-- [ ] T025 [P] [US3] Integration test: alta de Cliente válido calcula CUIT y responde
+- [X] T025 [P] [US3] Integration test: alta de Cliente válido calcula CUIT y responde
   201 en `backend/tests/LiqPagoEstandar.Api.Tests/ClientesControllerTests.cs`
-- [ ] T026 [P] [US3] Integration test: alta sin campo obligatorio responde 400 con el
+- [X] T026 [P] [US3] Integration test: alta sin campo obligatorio responde 400 con el
   campo faltante en `backend/tests/LiqPagoEstandar.Api.Tests/ClientesControllerTests.cs`
-- [ ] T027 [P] [US3] Integration test: alta con DNI duplicado entre Clientes activos
+- [X] T027 [P] [US3] Integration test: alta con DNI duplicado entre Clientes activos
   responde 400 en `backend/tests/LiqPagoEstandar.Api.Tests/ClientesControllerTests.cs`
-- [ ] T028 [P] [US3] Integration test: baja lógica excluye al Cliente del listado de
+- [X] T028 [P] [US3] Integration test: baja lógica excluye al Cliente del listado de
   activos y conserva sus datos en `backend/tests/LiqPagoEstandar.Api.Tests/
   ClientesControllerTests.cs`
-- [ ] T028a [P] [US3] Integration test: editar un Cliente existente actualiza sus datos
+- [X] T028a [P] [US3] Integration test: editar un Cliente existente actualiza sus datos
   y se refleja en el listado (AC-07) en `backend/tests/LiqPagoEstandar.Api.Tests/
   ClientesControllerTests.cs`
 
 ### Implementation for User Story 3
 
-- [ ] T029 [US3] Crear entidad `Cliente` y su configuración EF Core + migración en
+- [X] T029 [US3] Crear entidad `Cliente` y su configuración EF Core + migración en
   `backend/src/LiqPagoEstandar.Domain/Entities/Cliente.cs` (depende de T006)
-- [ ] T030 [US3] Implementar `CuitCalculator` (algoritmo DNI+sexo → CUIT) en
+- [X] T030 [US3] Implementar `CuitCalculator` (algoritmo DNI+sexo → CUIT) en
   `backend/src/LiqPagoEstandar.Domain/Services/CuitCalculator.cs` (depende de T024)
-- [ ] T031 [US3] Implementar `ClienteService` (alta/edición/baja, validaciones FR-007,
+- [X] T031 [US3] Implementar `ClienteService` (alta/edición/baja, validaciones FR-007,
   FR-008) en `backend/src/LiqPagoEstandar.Application/Clientes/ClienteService.cs`
   (depende de T029, T030)
-- [ ] T032 [US3] Implementar `ClientesController` (GET/POST/PUT/DELETE
+- [X] T032 [US3] Implementar `ClientesController` (GET/POST/PUT/DELETE
   `/api/clientes`) en `backend/src/LiqPagoEstandar.Api/Controllers/
   ClientesController.cs` (depende de T031)
-- [ ] T032a [P] [US3] Component test: formulario de Cliente valida DNI como primer
+- [X] T032a [P] [US3] Component test: formulario de Cliente valida DNI como primer
   campo y CUIT no editable en `frontend/src/app/clientes/clientes.component.spec.ts`
-- [ ] T033 [P] [US3] Implementar listado y formulario de alta/edición de Cliente (DNI
+- [X] T033 [P] [US3] Implementar listado y formulario de alta/edición de Cliente (DNI
   como primer campo, CUIT autocalculado y no editable) en `frontend/src/app/clientes/`
-- [ ] T034 [P] [US3] Implementar acción de baja lógica de Cliente en
+- [X] T034 [P] [US3] Implementar acción de baja lógica de Cliente en
   `frontend/src/app/clientes/`
 
 **Checkpoint**: Historia 3 funcional de forma independiente
@@ -208,29 +208,29 @@ rechazada. Baja → deja de ofrecerse en altas/ediciones de Personal.
 
 ### Tests for User Story 4 (MANDATORY — Test-First) ⚠️
 
-- [ ] T035 [P] [US4] Integration test: alta de Categoría válida responde 201 en
+- [X] T035 [P] [US4] Integration test: alta de Categoría válida responde 201 en
   `backend/tests/LiqPagoEstandar.Api.Tests/CategoriasControllerTests.cs`
-- [ ] T036 [P] [US4] Integration test: alta sin valor hora con o sin retiro responde 400
+- [X] T036 [P] [US4] Integration test: alta sin valor hora con o sin retiro responde 400
   en `backend/tests/LiqPagoEstandar.Api.Tests/CategoriasControllerTests.cs`
-- [ ] T037 [P] [US4] Integration test: baja lógica excluye la Categoría del listado de
+- [X] T037 [P] [US4] Integration test: baja lógica excluye la Categoría del listado de
   activas en `backend/tests/LiqPagoEstandar.Api.Tests/CategoriasControllerTests.cs`
-- [ ] T037a [P] [US4] Integration test: editar una Categoría existente actualiza su
+- [X] T037a [P] [US4] Integration test: editar una Categoría existente actualiza su
   valor hora (AC-11) en `backend/tests/LiqPagoEstandar.Api.Tests/
   CategoriasControllerTests.cs`
 
 ### Implementation for User Story 4
 
-- [ ] T038 [US4] Crear entidad `Categoria` y su configuración EF Core + migración en
+- [X] T038 [US4] Crear entidad `Categoria` y su configuración EF Core + migración en
   `backend/src/LiqPagoEstandar.Domain/Entities/Categoria.cs` (depende de T006)
-- [ ] T039 [US4] Implementar `CategoriaService` (alta/edición/baja, validación FR-012)
+- [X] T039 [US4] Implementar `CategoriaService` (alta/edición/baja, validación FR-012)
   en `backend/src/LiqPagoEstandar.Application/Categorias/CategoriaService.cs` (depende
   de T038)
-- [ ] T040 [US4] Implementar `CategoriasController` (GET/POST/PUT/DELETE
+- [X] T040 [US4] Implementar `CategoriasController` (GET/POST/PUT/DELETE
   `/api/categorias`) en `backend/src/LiqPagoEstandar.Api/Controllers/
   CategoriasController.cs` (depende de T039)
-- [ ] T040a [P] [US4] Component test: formulario de Categoría valida ambos valores
+- [X] T040a [P] [US4] Component test: formulario de Categoría valida ambos valores
   hora obligatorios en `frontend/src/app/categorias/categorias.component.spec.ts`
-- [ ] T041 [P] [US4] Implementar listado y formulario de alta/edición de Categoría en
+- [X] T041 [P] [US4] Implementar listado y formulario de alta/edición de Categoría en
   `frontend/src/app/categorias/`
 
 **Checkpoint**: Historia 4 funcional de forma independiente

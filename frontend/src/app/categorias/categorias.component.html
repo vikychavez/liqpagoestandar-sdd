@@ -1,0 +1,42 @@
+<h1>Categorías</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label for="nombre">Nombre</label>
+  <input id="nombre" type="text" formControlName="nombre" />
+
+  <label for="valorHoraConRetiro">Valor hora con retiro</label>
+  <input id="valorHoraConRetiro" type="number" formControlName="valorHoraConRetiro" />
+
+  <label for="valorHoraSinRetiro">Valor hora sin retiro</label>
+  <input id="valorHoraSinRetiro" type="number" formControlName="valorHoraSinRetiro" />
+
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+
+  @if (errorMessage) {
+    <p role="alert">{{ errorMessage }}</p>
+  }
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Valor hora con retiro</th>
+      <th>Valor hora sin retiro</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (categoria of categorias; track categoria.id) {
+      <tr>
+        <td>{{ categoria.nombre }}</td>
+        <td>{{ categoria.valorHoraConRetiro }}</td>
+        <td>{{ categoria.valorHoraSinRetiro }}</td>
+        <td>
+          <button type="button" (click)="editar(categoria)">Editar</button>
+          <button type="button" (click)="darDeBaja(categoria.id)">Dar de baja</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

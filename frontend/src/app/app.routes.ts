@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 
 import { LoginComponent } from './auth/login/login.component';
 import { sessionGuard } from './auth/session.guard';
+import { CategoriasComponent } from './categorias/categorias.component';
+import { ClientesComponent } from './clientes/clientes.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -9,10 +11,15 @@ export const routes: Routes = [
     path: '',
     canActivate: [sessionGuard],
     children: [
-      // Cada historia de usuario agrega sus rutas hijas acá al implementar su
-      // pantalla (T033 clientes, T041 categorias, T050 personal, T057 novedades,
-      // T064 zonas-desfavorables, T070 parametros, T086/T093 resumenes). Todas
-      // heredan la protección del guard de sesión del path padre.
+      { path: 'clientes', component: ClientesComponent },
+      { path: 'categorias', component: CategoriasComponent },
+      // Cada historia de usuario agrega su ruta hija acá al implementar su pantalla
+      // (T050 personal, T057 novedades, T064 zonas-desfavorables, T070 parametros,
+      // T086/T093 resumenes). Todas heredan la protección del guard de sesión del
+      // path padre.
+      // Redirect temporal a la primera pantalla disponible; debería apuntar a
+      // "resumenes" (Historia 1, el objetivo central del PRD) una vez implementada.
+      { path: '', redirectTo: 'clientes', pathMatch: 'full' }
     ]
   }
 ];

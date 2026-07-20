@@ -33,6 +33,14 @@ builder.Services.AddScoped<LiqPagoEstandar.Application.Auth.IUsuarioRepository,
 builder.Services.AddScoped<LiqPagoEstandar.Application.Auth.AuthService>();
 builder.Services.AddSingleton<JwtTokenService>();
 
+builder.Services.AddScoped<LiqPagoEstandar.Application.Clientes.IClienteRepository,
+    LiqPagoEstandar.Infrastructure.Persistence.Repositories.ClienteRepository>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Clientes.ClienteService>();
+
+builder.Services.AddScoped<LiqPagoEstandar.Application.Categorias.ICategoriaRepository,
+    LiqPagoEstandar.Infrastructure.Persistence.Repositories.CategoriaRepository>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Categorias.CategoriaService>();
+
 var jwtSigningKey = builder.Configuration["Jwt:SigningKey"]
     ?? throw new InvalidOperationException("Falta configurar Jwt:SigningKey");
 

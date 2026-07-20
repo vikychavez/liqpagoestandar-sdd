@@ -1,0 +1,62 @@
+<h1>Clientes</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label for="dni">DNI</label>
+  <input id="dni" type="text" formControlName="dni" />
+
+  <label for="sexo">Sexo</label>
+  <select id="sexo" formControlName="sexo">
+    <option value="Masculino">Masculino</option>
+    <option value="Femenino">Femenino</option>
+  </select>
+
+  <label for="apellido">Apellido</label>
+  <input id="apellido" type="text" formControlName="apellido" />
+
+  <label for="nombre">Nombre</label>
+  <input id="nombre" type="text" formControlName="nombre" />
+
+  <label for="fechaNacimiento">Fecha de nacimiento</label>
+  <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento" />
+
+  <label for="email">Correo electrónico</label>
+  <input id="email" type="email" formControlName="email" />
+
+  <label for="telefono">Teléfono</label>
+  <input id="telefono" type="text" formControlName="telefono" />
+
+  <label for="direccion">Dirección</label>
+  <input id="direccion" type="text" formControlName="direccion" />
+
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+
+  @if (errorMessage) {
+    <p role="alert">{{ errorMessage }}</p>
+  }
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>DNI</th>
+      <th>CUIT</th>
+      <th>Apellido</th>
+      <th>Nombre</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (cliente of clientes; track cliente.id) {
+      <tr>
+        <td>{{ cliente.dni }}</td>
+        <td>{{ cliente.cuit }}</td>
+        <td>{{ cliente.apellido }}</td>
+        <td>{{ cliente.nombre }}</td>
+        <td>
+          <button type="button" (click)="editar(cliente)">Editar</button>
+          <button type="button" (click)="darDeBaja(cliente.id)">Dar de baja</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
