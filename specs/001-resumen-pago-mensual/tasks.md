@@ -105,43 +105,43 @@ probar ninguna otra historia vía API.
 
 > Escribir y verificar que fallan ANTES de implementar
 
-- [ ] T011 [P] [US9] Unit test de hashing/verificación de contraseña con BCrypt en
+- [X] T011 [P] [US9] Unit test de hashing/verificación de contraseña con BCrypt en
   `backend/tests/LiqPagoEstandar.Domain.Tests/UsuarioPasswordTests.cs`
-- [ ] T012 [P] [US9] Unit test de bloqueo tras 5 intentos fallidos consecutivos y
+- [X] T012 [P] [US9] Unit test de bloqueo tras 5 intentos fallidos consecutivos y
   liberación tras 15 minutos en `backend/tests/LiqPagoEstandar.Domain.Tests/
   UsuarioBloqueoTests.cs`
-- [ ] T013 [P] [US9] Integration test: `POST /api/auth/login` con credenciales válidas
+- [X] T013 [P] [US9] Integration test: `POST /api/auth/login` con credenciales válidas
   retorna 200 + token en `backend/tests/LiqPagoEstandar.Api.Tests/
   AuthControllerTests.cs`
-- [ ] T014 [P] [US9] Integration test: acceso a un endpoint protegido sin token retorna
+- [X] T014 [P] [US9] Integration test: acceso a un endpoint protegido sin token retorna
   401 en `backend/tests/LiqPagoEstandar.Api.Tests/AuthGuardTests.cs`
-- [ ] T015 [P] [US9] Integration test: sexto intento de login tras 5 fallidos retorna
+- [X] T015 [P] [US9] Integration test: sexto intento de login tras 5 fallidos retorna
   423 aunque la contraseña sea correcta en `backend/tests/LiqPagoEstandar.Api.Tests/
   AuthLockoutTests.cs`
 
 ### Implementation for User Story 9
 
-- [ ] T016 [US9] Crear entidad `Usuario` (PasswordHash, IntentosFallidosConsecutivos,
+- [X] T016 [US9] Crear entidad `Usuario` (PasswordHash, IntentosFallidosConsecutivos,
   BloqueadoHasta, UltimaActividad) y su configuración EF Core + migración en
   `backend/src/LiqPagoEstandar.Domain/Entities/Usuario.cs` (depende de T006)
-- [ ] T017 [US9] Implementar `AuthService` (verificación de credenciales, hashing
+- [X] T017 [US9] Implementar `AuthService` (verificación de credenciales, hashing
   BCrypt, lógica de bloqueo) en `backend/src/LiqPagoEstandar.Application/Auth/
   AuthService.cs` (depende de T016, T011, T012)
-- [ ] T018 [US9] Implementar emisión/validación de JWT con expiración deslizante de 24 h
+- [X] T018 [US9] Implementar emisión/validación de JWT con expiración deslizante de 24 h
   en `backend/src/LiqPagoEstandar.Infrastructure/Auth/JwtTokenService.cs`
-- [ ] T019 [US9] Implementar `POST /api/auth/login` en
+- [X] T019 [US9] Implementar `POST /api/auth/login` en
   `backend/src/LiqPagoEstandar.Api/Controllers/AuthController.cs` (depende de T017,
   T018)
-- [ ] T020 [US9] Configurar autorización Bearer obligatoria para el resto de
+- [X] T020 [US9] Configurar autorización Bearer obligatoria para el resto de
   controladores en `backend/src/LiqPagoEstandar.Api/Program.cs` (depende de T018)
-- [ ] T020a [P] [US9] Component test: `login.component.spec.ts` y
+- [X] T020a [P] [US9] Component test: `login.component.spec.ts` y
   `session.guard.spec.ts` cubren envío de credenciales, error 401/423 y expiración de
   sesión en `frontend/src/app/auth/`
-- [ ] T021 [P] [US9] Implementar pantalla de login en
+- [X] T021 [P] [US9] Implementar pantalla de login en
   `frontend/src/app/auth/login/login.component.ts`
-- [ ] T022 [P] [US9] Implementar guard de sesión (redirige a login si no hay token o
+- [X] T022 [P] [US9] Implementar guard de sesión (redirige a login si no hay token o
   expiró) en `frontend/src/app/auth/session.guard.ts`
-- [ ] T023 [US9] Aplicar el guard de sesión a todas las rutas protegidas en
+- [X] T023 [US9] Aplicar el guard de sesión a todas las rutas protegidas en
   `frontend/src/app/app.routes.ts` (depende de T022, T010)
 
 **Checkpoint**: Historia 9 funcional y testeable de forma independiente

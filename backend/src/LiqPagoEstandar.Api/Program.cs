@@ -1,4 +1,7 @@
+using LiqPagoEstandar.Infrastructure.Auth;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 // Carga backend/.env (no versionado) en variables de entorno del proceso para
 // desarrollo local. En producción los secretos se inyectan como variables de
@@ -25,6 +28,38 @@ builder.Logging.AddJsonConsole(options =>
 builder.Services.AddDbContext<LiqPagoEstandar.Infrastructure.Persistence.LiqPagoDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
+builder.Services.AddScoped<LiqPagoEstandar.Application.Auth.IUsuarioRepository,
+    LiqPagoEstandar.Infrastructure.Persistence.Repositories.UsuarioRepository>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Auth.AuthService>();
+builder.Services.AddSingleton<JwtTokenService>();
+
+var jwtSigningKey = builder.Configuration["Jwt:SigningKey"]
+    ?? throw new InvalidOperationException("Falta configurar Jwt:SigningKey");
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(jwtSigningKey)),
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
+// Toda ruta requiere autenticación por defecto salvo que el controlador/acción tenga
+// [AllowAnonymous] (ej. AuthController) — Historia 9, "sin token no hay acceso".
+builder.Services.AddAuthorization(options =>
+{
+    options.FallbackPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
+
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
@@ -43,8 +78,15 @@ app.UseHttpsRedirection();
 
 app.UseMiddleware<LiqPagoEstandar.Api.Middleware.ErrorHandlingMiddleware>();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
 app.Run();
+
+// Expuesto para que WebApplicationFactory<Program> pueda usarse en los tests de
+// integracion (backend/tests/LiqPagoEstandar.Api.Tests).
+public partial class Program
+{
+}

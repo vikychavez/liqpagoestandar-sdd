@@ -1,3 +1,4 @@
+using LiqPagoEstandar.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace LiqPagoEstandar.Infrastructure.Persistence;
@@ -8,6 +9,8 @@ public class LiqPagoDbContext : DbContext
         : base(options)
     {
     }
+
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

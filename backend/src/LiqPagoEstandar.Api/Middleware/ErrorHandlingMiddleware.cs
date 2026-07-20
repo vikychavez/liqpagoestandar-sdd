@@ -38,6 +38,10 @@ public class ErrorHandlingMiddleware
         {
             await WriteResponseAsync(context, (HttpStatusCode)423, new { mensaje = ex.Message, bloqueadoHasta = ex.BloqueadoHasta });
         }
+        catch (UnauthorizedAccessException ex)
+        {
+            await WriteResponseAsync(context, HttpStatusCode.Unauthorized, new { mensaje = ex.Message });
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error no controlado procesando {Path}", context.Request.Path);
