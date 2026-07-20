@@ -8,10 +8,12 @@ namespace LiqPagoEstandar.Api.Controllers;
 public class ResumenesController : ControllerBase
 {
     private readonly ResumenService _resumenService;
+    private readonly EnvioResumenService _envioResumenService;
 
-    public ResumenesController(ResumenService resumenService)
+    public ResumenesController(ResumenService resumenService, EnvioResumenService envioResumenService)
     {
         _resumenService = resumenService;
+        _envioResumenService = envioResumenService;
     }
 
     [HttpPost("{anio:int}/{mes:int}/generar")]
@@ -31,5 +33,11 @@ public class ResumenesController : ControllerBase
     {
         var pdf = await _resumenService.GetPdfAsync(anio, mes, personalId);
         return File(pdf.Contenido, "application/pdf", pdf.NombreArchivo);
+    }
+
+    [HttpPost("{anio:int}/{mes:int}/enviar")]
+    public async Task<ActionResult<EnvioResumenReporte>> Enviar(int anio, int mes)
+    {
+        return Ok(await _envioResumenService.EnviarAsync(anio, mes));
     }
 }

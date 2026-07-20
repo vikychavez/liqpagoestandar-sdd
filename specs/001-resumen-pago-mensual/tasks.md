@@ -515,31 +515,31 @@ reportados, y un fallo puntual de envío no aborta el resto del lote (FR-035a).
 
 ### Tests for User Story 2 (MANDATORY — Test-First) ⚠️
 
-- [ ] T087 [P] [US2] Integration test: envío exitoso a Cliente con email adjunta el PDF
+- [X] T087 [P] [US2] Integration test: envío exitoso a Cliente con email adjunta el PDF
   de cada Personal a cargo en `backend/tests/LiqPagoEstandar.Api.Tests/
   EnvioResumenesControllerTests.cs`
-- [ ] T088 [P] [US2] Integration test: Cliente sin email queda excluido y reportado,
+- [X] T088 [P] [US2] Integration test: Cliente sin email queda excluido y reportado,
   sin bloquear el envío al resto en `backend/tests/LiqPagoEstandar.Api.Tests/
   EnvioResumenesControllerTests.cs`
-- [ ] T089 [P] [US2] Integration test: un fallo de envío a un Cliente puntual no aborta
+- [X] T089 [P] [US2] Integration test: un fallo de envío a un Cliente puntual no aborta
   el resto del lote y queda reportado como fallido (FR-035a) en `backend/tests/
   LiqPagoEstandar.Api.Tests/EnvioResumenesControllerTests.cs`
 
 ### Implementation for User Story 2
 
-- [ ] T090 [US2] Implementar cliente SMTP configurado vía variables de entorno (sin
+- [X] T090 [US2] Implementar cliente SMTP configurado vía variables de entorno (sin
   secretos hardcodeados — Principio IV) en `backend/src/LiqPagoEstandar.Infrastructure/
   Email/SmtpEmailSender.cs`
-- [ ] T091 [US2] Implementar `EnvioResumenService` (itera los Clientes del período,
+- [X] T091 [US2] Implementar `EnvioResumenService` (itera los Clientes del período,
   captura el fallo de cada Cliente sin abortar el lote, actualiza EstadoEnvio) en
   `backend/src/LiqPagoEstandar.Application/Resumenes/EnvioResumenService.cs` (depende
   de T090, T083)
-- [ ] T092 [US2] Implementar `POST /api/resumenes/{anio}/{mes}/enviar` con el reporte
+- [X] T092 [US2] Implementar `POST /api/resumenes/{anio}/{mes}/enviar` con el reporte
   de enviados/excluidos/fallidos en `backend/src/LiqPagoEstandar.Api/Controllers/
   ResumenesController.cs` (depende de T091)
-- [ ] T092a [P] [US2] Component test: acción de envío y reporte de resultados en
+- [X] T092a [P] [US2] Component test: acción de envío y reporte de resultados en
   `frontend/src/app/resumenes/resumenes.component.spec.ts`
-- [ ] T093 [P] [US2] Implementar la acción de envío y la visualización del reporte de
+- [X] T093 [P] [US2] Implementar la acción de envío y la visualización del reporte de
   resultados en `frontend/src/app/resumenes/`
 
 **Checkpoint**: Historia 2 funcional de forma independiente

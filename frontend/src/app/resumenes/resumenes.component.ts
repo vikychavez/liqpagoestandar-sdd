@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { ClientesService } from '../clientes/clientes.service';
 import { NovedadResponse, NovedadesService } from '../novedades/novedades.service';
 import { PersonalService } from '../personal/personal.service';
-import { ResumenDePagoResponse, ResumenesService } from './resumenes.service';
+import { EnvioResumenReporte, ResumenDePagoResponse, ResumenesService } from './resumenes.service';
 
 interface PersonalDelPeriodo {
   id: string;
@@ -31,6 +31,7 @@ export class ResumenesComponent {
   mes = new Date().getMonth() + 1;
   personalDelPeriodo: PersonalDelPeriodo[] = [];
   resumenes: ResumenDePagoResponse[] = [];
+  reporteEnvio: EnvioResumenReporte | null = null;
   errorMessage: string | null = null;
 
   /**
@@ -72,6 +73,16 @@ export class ResumenesComponent {
       next: (resumenes) => (this.resumenes = resumenes),
       error: (err) => {
         this.errorMessage = err.error?.mensaje ?? 'No se pudo generar el resumen';
+      }
+    });
+  }
+
+  enviar(): void {
+    this.errorMessage = null;
+    this.resumenesService.enviar(this.anio, this.mes).subscribe({
+      next: (reporte) => (this.reporteEnvio = reporte),
+      error: (err) => {
+        this.errorMessage = err.error?.mensaje ?? 'No se pudo enviar el resumen';
       }
     });
   }

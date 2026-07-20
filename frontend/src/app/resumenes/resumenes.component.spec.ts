@@ -77,4 +77,23 @@ describe('ResumenesComponent', () => {
 
     expect(component.pdfUrl('per-1')).toBe('/api/resumenes/2026/7/per-1/pdf');
   });
+
+  it('al enviar, envia POST /api/resumenes/{anio}/{mes}/enviar y muestra el reporte de resultados', () => {
+    component.anio = 2026;
+    component.mes = 7;
+
+    component.enviar();
+
+    const req = httpMock.expectOne('/api/resumenes/2026/7/enviar');
+    expect(req.request.method).toBe('POST');
+    req.flush({
+      enviados: ['cli-1'],
+      excluidosSinEmail: ['cli-2'],
+      fallidos: [{ clienteId: 'cli-3', motivo: 'Fallo simulado de SMTP' }]
+    });
+
+    expect(component.reporteEnvio?.enviados).toEqual(['cli-1']);
+    expect(component.reporteEnvio?.excluidosSinEmail).toEqual(['cli-2']);
+    expect(component.reporteEnvio?.fallidos.length).toBe(1);
+  });
 });

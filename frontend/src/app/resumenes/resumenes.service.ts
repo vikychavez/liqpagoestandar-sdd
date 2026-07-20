@@ -16,6 +16,17 @@ export interface ResumenDePagoResponse {
   estadoEnvio: 'Pendiente' | 'Enviado' | 'Fallido';
 }
 
+export interface EnvioFallido {
+  clienteId: string;
+  motivo: string;
+}
+
+export interface EnvioResumenReporte {
+  enviados: string[];
+  excluidosSinEmail: string[];
+  fallidos: EnvioFallido[];
+}
+
 /** Generación y consulta del resumen de pago mensual (Historia 1, RF-003 a RF-036). */
 @Injectable({ providedIn: 'root' })
 export class ResumenesService {
@@ -27,5 +38,9 @@ export class ResumenesService {
 
   getPorPeriodo(anio: number, mes: number): Observable<ResumenDePagoResponse[]> {
     return this.http.get<ResumenDePagoResponse[]>(`/api/resumenes/${anio}/${mes}`);
+  }
+
+  enviar(anio: number, mes: number): Observable<EnvioResumenReporte> {
+    return this.http.post<EnvioResumenReporte>(`/api/resumenes/${anio}/${mes}/enviar`, null);
   }
 }

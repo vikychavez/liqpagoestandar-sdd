@@ -1,4 +1,5 @@
 using System.Linq;
+using LiqPagoEstandar.Application.Resumenes;
 using LiqPagoEstandar.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -35,6 +36,17 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 
             services.AddDbContext<LiqPagoDbContext>(options => options.UseInMemoryDatabase(DbName));
 
+            // Ningún test debe intentar SMTP real (T090): se sustituye por un doble
+            // de prueba, único por fixture, configurable por cada test (T089).
+            var emailDescriptor = services.SingleOrDefault(d => d.ServiceType == typeof(IEmailSender));
+            if (emailDescriptor is not null)
+            {
+                services.Remove(emailDescriptor);
+            }
+
+            services.AddSingleton<FakeEmailSender>();
+            services.AddSingleton<IEmailSender>(sp => sp.GetRequiredService<FakeEmailSender>());
+
             // El proveedor InMemory no aplica el seed de HasData (ej. el
             // ParametroRegulatorio default, T067) salvo que se llame
             // EnsureCreated() explícitamente — a diferencia de una migración real
@@ -50,4 +62,6 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
         var scope = Services.CreateScope();
         return scope.ServiceProvider.GetRequiredService<LiqPagoDbContext>();
     }
+
+    public FakeEmailSender GetFakeEmailSender() => Services.GetRequiredService<FakeEmailSender>();
 }

@@ -67,6 +67,9 @@ builder.Services.AddScoped<LiqPagoEstandar.Application.Resumenes.IResumenReposit
 builder.Services.AddScoped<LiqPagoEstandar.Application.Resumenes.IResumenPdfGenerator,
     LiqPagoEstandar.Infrastructure.Pdf.ResumenPdfGenerator>();
 builder.Services.AddScoped<LiqPagoEstandar.Application.Resumenes.ResumenService>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Resumenes.IEmailSender,
+    LiqPagoEstandar.Infrastructure.Email.SmtpEmailSender>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Resumenes.EnvioResumenService>();
 
 var jwtSigningKey = builder.Configuration["Jwt:SigningKey"]
     ?? throw new InvalidOperationException("Falta configurar Jwt:SigningKey");
