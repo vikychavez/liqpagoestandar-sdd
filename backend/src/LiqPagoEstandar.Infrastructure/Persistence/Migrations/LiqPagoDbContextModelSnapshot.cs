@@ -98,6 +98,38 @@ namespace LiqPagoEstandar.Infrastructure.Persistence.Migrations
                     b.ToTable("Clientes", (string)null);
                 });
 
+            modelBuilder.Entity("LiqPagoEstandar.Domain.Entities.Novedad", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Anio")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("HorasExtra")
+                        .HasColumnType("decimal(6,2)");
+
+                    b.Property<decimal>("HorasFeriados")
+                        .HasColumnType("decimal(6,2)");
+
+                    b.Property<decimal>("HorasNormales")
+                        .HasColumnType("decimal(6,2)");
+
+                    b.Property<int>("Mes")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PersonalId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonalId", "Anio", "Mes")
+                        .IsUnique();
+
+                    b.ToTable("Novedades", (string)null);
+                });
+
             modelBuilder.Entity("LiqPagoEstandar.Domain.Entities.Personal", b =>
                 {
                     b.Property<Guid>("Id")

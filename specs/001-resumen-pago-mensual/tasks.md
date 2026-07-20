@@ -301,30 +301,30 @@ cargadas del mismo período → actualiza (upsert).
 
 ### Tests for User Story 6 (MANDATORY — Test-First) ⚠️
 
-- [ ] T051 [P] [US6] Integration test: registrar novedades de un Personal para un mes
+- [X] T051 [P] [US6] Integration test: registrar novedades de un Personal para un mes
   las almacena asociadas a ese Personal y ese mes en `backend/tests/
   LiqPagoEstandar.Api.Tests/NovedadesControllerTests.cs`
-- [ ] T052 [P] [US6] Integration test: valor negativo, no numérico o mayor a 744 horas
+- [X] T052 [P] [US6] Integration test: valor negativo, no numérico o mayor a 744 horas
   en cualquiera de los tres campos responde 400 en `backend/tests/
   LiqPagoEstandar.Api.Tests/NovedadesControllerTests.cs`
-- [ ] T053 [P] [US6] Integration test: modificar novedades ya cargadas de un período
+- [X] T053 [P] [US6] Integration test: modificar novedades ya cargadas de un período
   actualiza el registro existente (upsert) en `backend/tests/LiqPagoEstandar.Api.Tests/
   NovedadesControllerTests.cs`
 
 ### Implementation for User Story 6
 
-- [ ] T054 [US6] Crear entidad `Novedad` (única por Personal+Periodo) y su
+- [X] T054 [US6] Crear entidad `Novedad` (única por Personal+Periodo) y su
   configuración EF Core + migración en `backend/src/LiqPagoEstandar.Domain/Entities/
   Novedad.cs` (depende de T047)
-- [ ] T055 [US6] Implementar `NovedadService` (upsert, validación de rango FR-021a) en
+- [X] T055 [US6] Implementar `NovedadService` (upsert, validación de rango FR-021a) en
   `backend/src/LiqPagoEstandar.Application/Novedades/NovedadService.cs` (depende de
   T054)
-- [ ] T056 [US6] Implementar `GET/PUT /api/personal/{personalId}/novedades/{anio}/{mes}`
+- [X] T056 [US6] Implementar `GET/PUT /api/personal/{personalId}/novedades/{anio}/{mes}`
   en `backend/src/LiqPagoEstandar.Api/Controllers/NovedadesController.cs` (depende de
   T055)
-- [ ] T056a [P] [US6] Component test: formulario de novedades rechaza valores fuera de
+- [X] T056a [P] [US6] Component test: formulario de novedades rechaza valores fuera de
   rango en `frontend/src/app/novedades/novedades.component.spec.ts`
-- [ ] T057 [P] [US6] Implementar formulario de carga de novedades mensuales por
+- [X] T057 [P] [US6] Implementar formulario de carga de novedades mensuales por
   Personal en `frontend/src/app/novedades/`
 
 **Checkpoint**: Historia 6 funcional de forma independiente

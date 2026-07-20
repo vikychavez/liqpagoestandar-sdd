@@ -14,6 +14,7 @@ public class LiqPagoDbContext : DbContext
     public DbSet<Cliente> Clientes => Set<Cliente>();
     public DbSet<Categoria> Categorias => Set<Categoria>();
     public DbSet<Personal> Personal => Set<Personal>();
+    public DbSet<Novedad> Novedades => Set<Novedad>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
