@@ -251,36 +251,36 @@ el alta.
 
 ### Tests for User Story 5 (MANDATORY — Test-First) ⚠️
 
-- [ ] T042 [P] [US5] Integration test: alta de Personal válido lo asocia a su Cliente y
+- [X] T042 [P] [US5] Integration test: alta de Personal válido lo asocia a su Cliente y
   Categoría en `backend/tests/LiqPagoEstandar.Api.Tests/PersonalControllerTests.cs`
-- [ ] T043 [P] [US5] Integration test: alta sin provincia responde 400 en
+- [X] T043 [P] [US5] Integration test: alta sin provincia responde 400 en
   `backend/tests/LiqPagoEstandar.Api.Tests/PersonalControllerTests.cs`
-- [ ] T044 [P] [US5] Integration test: alta sin DNI o con DNI duplicado entre Personal
+- [X] T044 [P] [US5] Integration test: alta sin DNI o con DNI duplicado entre Personal
   activo responde 400 en `backend/tests/LiqPagoEstandar.Api.Tests/
   PersonalControllerTests.cs`
-- [ ] T045 [P] [US5] Integration test: alta con el DNI de un Personal dado de baja crea
+- [X] T045 [P] [US5] Integration test: alta con el DNI de un Personal dado de baja crea
   un registro independiente conservando la fecha de ingreso original del anterior en
   `backend/tests/LiqPagoEstandar.Api.Tests/PersonalControllerTests.cs`
-- [ ] T046 [P] [US5] Integration test: baja lógica excluye al Personal de futuras
+- [X] T046 [P] [US5] Integration test: baja lógica excluye al Personal de futuras
   generaciones de resumen en `backend/tests/LiqPagoEstandar.Api.Tests/
   PersonalControllerTests.cs`
-- [ ] T046a [P] [US5] Integration test: editar un Personal existente actualiza sus
+- [X] T046a [P] [US5] Integration test: editar un Personal existente actualiza sus
   datos (AC-18) en `backend/tests/LiqPagoEstandar.Api.Tests/PersonalControllerTests.cs`
 
 ### Implementation for User Story 5
 
-- [ ] T047 [US5] Crear entidad `Personal` (relación con Cliente y Categoria) y su
+- [X] T047 [US5] Crear entidad `Personal` (relación con Cliente y Categoria) y su
   configuración EF Core + migración en `backend/src/LiqPagoEstandar.Domain/Entities/
   Personal.cs` (depende de T029, T038)
-- [ ] T048 [US5] Implementar `PersonalService` (alta/edición/baja, validaciones FR-016,
+- [X] T048 [US5] Implementar `PersonalService` (alta/edición/baja, validaciones FR-016,
   FR-017) en `backend/src/LiqPagoEstandar.Application/Personal/PersonalService.cs`
   (depende de T047)
-- [ ] T049 [US5] Implementar `PersonalController` (GET/POST/PUT/DELETE `/api/personal`)
+- [X] T049 [US5] Implementar `PersonalController` (GET/POST/PUT/DELETE `/api/personal`)
   en `backend/src/LiqPagoEstandar.Api/Controllers/PersonalController.cs` (depende de
   T048)
-- [ ] T049a [P] [US5] Component test: formulario de Personal valida provincia y DNI
+- [X] T049a [P] [US5] Component test: formulario de Personal valida provincia y DNI
   obligatorios en `frontend/src/app/personal/personal.component.spec.ts`
-- [ ] T050 [P] [US5] Implementar listado y formulario de alta/edición de Personal por
+- [X] T050 [P] [US5] Implementar listado y formulario de alta/edición de Personal por
   Cliente en `frontend/src/app/personal/`
 
 **Checkpoint**: Historia 5 funcional de forma independiente (con Clientes y Categorías

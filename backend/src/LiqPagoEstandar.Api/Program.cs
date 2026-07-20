@@ -41,6 +41,10 @@ builder.Services.AddScoped<LiqPagoEstandar.Application.Categorias.ICategoriaRepo
     LiqPagoEstandar.Infrastructure.Persistence.Repositories.CategoriaRepository>();
 builder.Services.AddScoped<LiqPagoEstandar.Application.Categorias.CategoriaService>();
 
+builder.Services.AddScoped<LiqPagoEstandar.Application.Personal.IPersonalRepository,
+    LiqPagoEstandar.Infrastructure.Persistence.Repositories.PersonalRepository>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Personal.PersonalService>();
+
 var jwtSigningKey = builder.Configuration["Jwt:SigningKey"]
     ?? throw new InvalidOperationException("Falta configurar Jwt:SigningKey");
 
