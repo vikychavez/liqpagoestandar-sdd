@@ -1,3 +1,12 @@
+// Carga backend/.env (no versionado) en variables de entorno del proceso para
+// desarrollo local. En producción los secretos se inyectan como variables de
+// entorno reales del sistema/contenedor; nunca se hardcodean (Principio IV).
+var envFile = Path.Combine(Directory.GetCurrentDirectory(), "..", "..", ".env");
+if (File.Exists(envFile))
+{
+    DotNetEnv.Env.Load(envFile);
+}
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.

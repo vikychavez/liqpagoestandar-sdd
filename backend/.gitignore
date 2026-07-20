@@ -31,3 +31,8 @@ TestResults/
 # macOS / Windows
 .DS_Store
 Thumbs.db
+
+# Secrets locales (Principio IV — nunca versionar secretos)
+.env
+appsettings.Production.json
+appsettings.*.local.json
