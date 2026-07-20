@@ -1,0 +1,33 @@
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Rider / VS / VS Code
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# Test results
+*.trx
+TestResults/
+
+# NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
