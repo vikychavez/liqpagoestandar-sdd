@@ -1,0 +1,47 @@
+<h1>Parámetros regulatorios</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label for="porcentajeZonaDesfavorable">Porcentaje zona desfavorable (ej. 0.31 = 31%)</label>
+  <input id="porcentajeZonaDesfavorable" type="number" step="0.0001" formControlName="porcentajeZonaDesfavorable" />
+
+  <label for="porcentajeAntiguedad">Porcentaje antigüedad (ej. 0.01 = 1%)</label>
+  <input id="porcentajeAntiguedad" type="number" step="0.0001" formControlName="porcentajeAntiguedad" />
+
+  <label for="multiplicadorHorasExtra">Multiplicador horas extra</label>
+  <input id="multiplicadorHorasExtra" type="number" step="0.01" formControlName="multiplicadorHorasExtra" />
+
+  <label for="multiplicadorFeriados">Multiplicador feriados</label>
+  <input id="multiplicadorFeriados" type="number" step="0.01" formControlName="multiplicadorFeriados" />
+
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+
+  @if (errorMessage) {
+    <p role="alert">{{ errorMessage }}</p>
+  }
+</form>
+
+<h2>Historial de cambios</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Zona desfavorable</th>
+      <th>Antigüedad</th>
+      <th>Horas extra</th>
+      <th>Feriados</th>
+      <th>Modificado por</th>
+      <th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of historial; track item.modificadoEn) {
+      <tr>
+        <td>{{ item.porcentajeZonaDesfavorable }}</td>
+        <td>{{ item.porcentajeAntiguedad }}</td>
+        <td>{{ item.multiplicadorHorasExtra }}</td>
+        <td>{{ item.multiplicadorFeriados }}</td>
+        <td>{{ item.modificadoPor }}</td>
+        <td>{{ item.modificadoEn }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

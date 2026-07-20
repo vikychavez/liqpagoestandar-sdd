@@ -53,6 +53,10 @@ builder.Services.AddScoped<LiqPagoEstandar.Application.ZonasDesfavorables.IZonaD
     LiqPagoEstandar.Infrastructure.Persistence.Repositories.ZonaDesfavorableRepository>();
 builder.Services.AddScoped<LiqPagoEstandar.Application.ZonasDesfavorables.ZonaDesfavorableService>();
 
+builder.Services.AddScoped<LiqPagoEstandar.Application.Parametros.IParametroRegulatorioRepository,
+    LiqPagoEstandar.Infrastructure.Persistence.Repositories.ParametroRegulatorioRepository>();
+builder.Services.AddScoped<LiqPagoEstandar.Application.Parametros.ParametroRegulatorioService>();
+
 var jwtSigningKey = builder.Configuration["Jwt:SigningKey"]
     ?? throw new InvalidOperationException("Falta configurar Jwt:SigningKey");
 

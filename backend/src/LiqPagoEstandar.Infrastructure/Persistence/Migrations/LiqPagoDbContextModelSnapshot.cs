@@ -130,6 +130,47 @@ namespace LiqPagoEstandar.Infrastructure.Persistence.Migrations
                     b.ToTable("Novedades", (string)null);
                 });
 
+            modelBuilder.Entity("LiqPagoEstandar.Domain.Entities.ParametroRegulatorio", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("ModificadoEn")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificadoPorUsuarioId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("MultiplicadorFeriados")
+                        .HasColumnType("decimal(9,4)");
+
+                    b.Property<decimal>("MultiplicadorHorasExtra")
+                        .HasColumnType("decimal(9,4)");
+
+                    b.Property<decimal>("PorcentajeAntiguedad")
+                        .HasColumnType("decimal(9,4)");
+
+                    b.Property<decimal>("PorcentajeZonaDesfavorable")
+                        .HasColumnType("decimal(9,4)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ParametrosRegulatorios", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("00000000-0000-0000-0000-000000000001"),
+                            ModificadoEn = new DateTimeOffset(new DateTime(2026, 7, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            ModificadoPorUsuarioId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            MultiplicadorFeriados = 2m,
+                            MultiplicadorHorasExtra = 1.50m,
+                            PorcentajeAntiguedad = 0.01m,
+                            PorcentajeZonaDesfavorable = 0.31m
+                        });
+                });
+
             modelBuilder.Entity("LiqPagoEstandar.Domain.Entities.Personal", b =>
                 {
                     b.Property<Guid>("Id")

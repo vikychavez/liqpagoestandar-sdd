@@ -18,6 +18,11 @@ public class UsuarioRepository : IUsuarioRepository
         return _dbContext.Usuarios.SingleOrDefaultAsync(u => u.NombreUsuario == nombreUsuario);
     }
 
+    public Task<Usuario?> FindByIdAsync(Guid id)
+    {
+        return _dbContext.Usuarios.SingleOrDefaultAsync(u => u.Id == id);
+    }
+
     public Task SaveChangesAsync()
     {
         return _dbContext.SaveChangesAsync();

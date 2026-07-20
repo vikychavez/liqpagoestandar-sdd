@@ -388,29 +388,29 @@ los valores por defecto (31%, 1%, ×1,50, ×2) hasta que se modifiquen.
 
 ### Tests for User Story 8 (MANDATORY — Test-First) ⚠️
 
-- [ ] T065 [P] [US8] Integration test: modificar un parámetro regulatorio registra
+- [X] T065 [P] [US8] Integration test: modificar un parámetro regulatorio registra
   usuario y fecha/hora del cambio en `backend/tests/LiqPagoEstandar.Api.Tests/
   ParametrosRegulatoriosControllerTests.cs`
-- [ ] T066 [P] [US8] Integration test: `GET /api/parametros-regulatorios` retorna los
+- [X] T066 [P] [US8] Integration test: `GET /api/parametros-regulatorios` retorna los
   valores vigentes y el historial de cambios en `backend/tests/
   LiqPagoEstandar.Api.Tests/ParametrosRegulatoriosControllerTests.cs`
 
 ### Implementation for User Story 8
 
-- [ ] T067 [US8] Crear entidad `ParametroRegulatorio` (con historial ModificadoPor/
+- [X] T067 [US8] Crear entidad `ParametroRegulatorio` (con historial ModificadoPor/
   ModificadoEn, FR-030a) y su configuración EF Core + migración con seed de los valores
   default (31%, 1%, ×1,50, ×2 — ver Assumptions del spec) en
   `backend/src/LiqPagoEstandar.Domain/Entities/ParametroRegulatorio.cs` (depende de
   T006, T016)
-- [ ] T068 [US8] Implementar `ParametroRegulatorioService` (lectura del vigente,
+- [X] T068 [US8] Implementar `ParametroRegulatorioService` (lectura del vigente,
   actualización con registro de auditoría) en `backend/src/LiqPagoEstandar.Application/
   Parametros/ParametroRegulatorioService.cs` (depende de T067)
-- [ ] T069 [US8] Implementar `ParametrosRegulatoriosController` (GET/PUT
+- [X] T069 [US8] Implementar `ParametrosRegulatoriosController` (GET/PUT
   `/api/parametros-regulatorios`) en `backend/src/LiqPagoEstandar.Api/Controllers/
   ParametrosRegulatoriosController.cs` (depende de T068)
-- [ ] T069a [P] [US8] Component test: pantalla de parámetros regulatorios muestra el
+- [X] T069a [P] [US8] Component test: pantalla de parámetros regulatorios muestra el
   historial de auditoría en `frontend/src/app/parametros/parametros.component.spec.ts`
-- [ ] T070 [P] [US8] Implementar pantalla de parámetros regulatorios con historial de
+- [X] T070 [P] [US8] Implementar pantalla de parámetros regulatorios con historial de
   cambios en `frontend/src/app/parametros/`
 
 **Checkpoint**: Historia 8 funcional de forma independiente. A partir de aquí existen

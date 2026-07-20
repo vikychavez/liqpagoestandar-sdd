@@ -16,6 +16,7 @@ public class LiqPagoDbContext : DbContext
     public DbSet<Personal> Personal => Set<Personal>();
     public DbSet<Novedad> Novedades => Set<Novedad>();
     public DbSet<ZonaDesfavorable> ZonasDesfavorables => Set<ZonaDesfavorable>();
+    public DbSet<ParametroRegulatorio> ParametrosRegulatorios => Set<ParametroRegulatorio>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
